@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from cinibook import views
+from config.cinibook import views
 urlpatterns = [
     path('home/', views.home, name='home'),
     path('admin_register/',views.admin_registeration,name='admin_register'),
