@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cini-BookTicket</title>
+    </head>
+    <body>
+        <h1>Book Your Ticket</h1>
+        <h2>{{movie.movie_name}}</h2>
+        <p>language:{{movie.language}}</p>
+        <p>Ticket Price:{{movie.Ticket_price}}</p>
+        {% if error %}
+        <p>{{error}}</p>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label>Number of Tickets:</label>
+            <input type="number"
+            name="ticket_count"
+            min="1"
+            required>
+            <button type="submit">Confirm Booking</button>
+        </form>
+    </body>
+    </html>

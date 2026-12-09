@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Movie - CiniBook{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg p-4">
+
+                <h2 class="text-center text-danger fw-bold mb-4">
+                    Book Your Movie 🎬
+                </h2>
+
+                <h4 class="text-warning text-center mb-3">
+                    {{ movie.movie_name }}
+                </h4>
+
+                <p class="text-center">
+                    Ticket Price: ₹{{ movie.Ticket_price }}
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Booking Date</label>
+                        <input type="date"
+                               name="show_date"
+                               class="form-control"
+                               min="{{ today }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Show Time</label>
+
+                        <select name="show_time" class="form-select" required>
+                            <option value="">Choose Show Time</option>
+
+                            {% if movie.show_time_1 %}
+                            <option value="{{ movie.show_time_1 }}">
+                                {{ movie.show_time_1 }}
+                            </option>
+                            {% endif %}
+
+                            {% if movie.show_time_2 %}
+                            <option value="{{ movie.show_time_2 }}">
+                                {{ movie.show_time_2 }}
+                            </option>
+                            {% endif %}
+
+                            {% if movie.show_time_3 %}
+                            <option value="{{ movie.show_time_3 }}">
+                                {{ movie.show_time_3 }}
+                            </option>
+                            {% endif %}
+
+                            {% if movie.show_time_4 %}
+                            <option value="{{ movie.show_time_4 }}">
+                                {{ movie.show_time_4 }}
+                            </option>
+                            {% endif %}
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Number of Tickets</label>
+                        <input type="number"
+                               name="ticket_count"
+                               class="form-control"
+                               min="1"
+                               max="8"
+                               value="1"
+                               required>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-danger w-100 fw-bold">
+                        Continue to Seat Selection
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Movie - CiniBook{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-lg p-4">
+
+                <h2 class="text-center text-danger fw-bold mb-4">
+                    Add New Movie 🎬
+                </h2>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Movie Name</label>
+                        <input type="text" name="movie_name"
+                               class="form-control"
+                               placeholder="Enter movie name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description"
+                                  class="form-control" rows="3"
+                                  placeholder="Enter movie description"
+                                  required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Language</label>
+                        <input type="text" name="language"
+                               class="form-control"
+                               placeholder="Enter language" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Duration (Minutes)</label>
+                        <input type="number" name="duration"
+                               class="form-control"
+                               placeholder="Enter duration" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Release Date</label>
+                        <input type="date" name="release_date"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Movie Image</label>
+                        <input type="file" name="image"
+                               class="form-control" accept="image/*">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ticket Price (₹)</label>
+                        <input type="number" name="Ticket_price"
+                               class="form-control"
+                               placeholder="Enter ticket price" required>
+                    </div>
+
+                    <h5 class="text-danger mt-4 mb-3">Show Timings</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Show Time 1</label>
+                        <input type="time" name="show_time_1"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Show Time 2</label>
+                        <input type="time" name="show_time_2"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Show Time 3</label>
+                        <input type="time" name="show_time_3"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Show Time 4</label>
+                        <input type="time" name="show_time_4"
+                               class="form-control" required>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-danger w-100 fw-bold">
+                        Add Movie
+                    </button>
+
+                </form>
+
+                <a href="{% url 'admin_menu' %}"
+                   class="btn btn-secondary w-100 mt-3">
+                    Back to Admin Menu
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

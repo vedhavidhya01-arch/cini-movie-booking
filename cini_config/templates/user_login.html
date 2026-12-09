@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}User Login - CiniBook{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height: 75vh;">
+
+    <div class="card shadow-lg p-4" style="width: 400px;">
+
+        <h2 class="text-center text-danger fw-bold mb-4">
+            User Login 🎬
+        </h2>
+
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       placeholder="Enter username"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Enter password"
+                       required>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-danger w-100 fw-bold">
+                Login
+            </button>
+
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+            Don't have an account?
+            <a href="{% url 'user_register' %}"
+               class="text-warning text-decoration-none">
+                Register
+            </a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

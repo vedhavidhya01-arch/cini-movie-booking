@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Success - CiniBook{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-lg p-5 text-center">
+
+                <h1 class="text-success mb-3">
+                    ✓
+                </h1>
+
+                <h2 class="text-success fw-bold mb-3">
+                    Booking Confirmed!
+                </h2>
+
+                <p class="text-light">
+                    Your movie ticket has been booked successfully.
+                </p>
+
+                <hr>
+
+                <h4 class="text-warning">
+                    {{ booking.movie.movie_name }}
+                </h4>
+
+                <p>Booking ID: {{ booking.id }}</p>
+                <p>Show Date: {{ booking.show_date }}</p>
+                <p>Show Time: {{ booking.show_time }}</p>
+                <p>Tickets: {{ booking.ticket_count }}</p>
+                <p>Total Amount: ₹{{ booking.total_price }}</p>
+                <p>Status: {{ booking.status }}</p>
+
+                <a href="{% url 'my_bookings' %}"
+                   class="btn btn-danger w-100 mt-3">
+                    My Bookings
+                </a>
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-secondary w-100 mt-2">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

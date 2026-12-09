@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - CiniBook{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="text-center text-danger fw-bold mb-4">
+        Admin Dashboard 🎬
+    </h2>
+
+    <!-- Booking Details -->
+    <div class="card shadow-lg p-3 mb-5">
+
+        <h4 class="text-danger mb-3">Booking Details</h4>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-bordered table-hover text-center">
+
+                <thead>
+                    <tr class="text-warning">
+                        <th>Booking ID</th>
+                        <th>Username</th>
+                        <th>Movie Name</th>
+                        <th>Booking Date</th>
+                        <th>Show Time</th>
+                        <th>Tickets</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.id }}</td>
+                        <td>{{ booking.user.username }}</td>
+                        <td>{{ booking.movie.movie_name }}</td>
+                        <td>{{ booking.show_date }}</td>
+                        <td>{{ booking.show_time }}</td>
+                        <td>{{ booking.ticket_count }}</td>
+                        <td>₹{{ booking.total_price }}</td>
+                        <td>{{ booking.status }}</td>
+                        <td>
+                            {% if booking.status != 'cancelled' %}
+                            <form method="POST"
+                                  action="{% url 'cancel_booking' booking.id %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Cancel
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="text-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-secondary">
+                            No Bookings Available
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Registered Users -->
+    <div class="card shadow-lg p-3">
+
+        <h4 class="text-danger mb-3">Registered Users</h4>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-bordered table-hover text-center">
+
+                <thead>
+                    <tr class="text-warning">
+                        <th>User ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-secondary">
+                            No Registered Users
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'admin_menu' %}" class="btn btn-secondary">
+            Back to Admin Menu
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

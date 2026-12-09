@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bookings - CiniBook{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="text-center text-danger fw-bold mb-4">
+        My Bookings 🎬
+    </h2>
+
+    <div class="card shadow-lg p-3">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-bordered table-hover text-center">
+
+                <thead>
+                    <tr class="text-warning">
+                        <th>Booking ID</th>
+                        <th>Movie</th>
+                        <th>Show Date</th>
+                        <th>Show Time</th>
+                        <th>Tickets</th>
+                        <th>Seats</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+                        <td>{{ booking.id }}</td>
+
+                        <td>{{ booking.movie.movie_name }}</td>
+
+                        <td>{{ booking.show_date }}</td>
+
+                        <td>{{ booking.show_time }}</td>
+
+                        <td>{{ booking.ticket_count }}</td>
+
+                        <td>
+                            {% for seat in booking.seats.all %}
+                                {{ seat.seat_number }}
+                                {% if not forloop.last %}, {% endif %}
+                            {% empty %}
+                                Not Selected
+                            {% endfor %}
+                        </td>
+
+                        <td>₹{{ booking.total_price }}</td>
+
+                        <td>
+                            {% if booking.status == 'Paid' %}
+                                <span class="badge bg-success">Paid</span>
+
+                            {% elif booking.status == 'cancelled' or booking.status == 'Cancelled' %}
+                                <span class="badge bg-danger">Cancelled</span>
+
+                            {% else %}
+                                <span class="badge bg-warning text-dark">
+                                    {{ booking.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if booking.status != 'cancelled' %}
+                                <form method="POST"
+                                      action="{% url 'cancel_booking' booking.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm">
+                                        Cancel
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="text-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="text-secondary">
+                            You have no bookings yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'home' %}" class="btn btn-danger">
+            Book More Movies
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

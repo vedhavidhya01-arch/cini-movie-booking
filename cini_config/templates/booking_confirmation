@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cinibook-booking confirmation</title>
+    </head>
+    <body>
+        <h1>Booking confirmation</h1>
+        <h2>Your Ticket has been booked sccessfully</h2>
+        <hr>
+        <h3>Booking Details</h3>
+        <p>Booking ID:{{booking.id}}</p>
+        <p>username:{{booking.user.username}}</p>
+        <p>Movie Name:{{booking.movie.movie_name}}</p>
+        <p>Show Date:{{booking.show_date}}</p>
+        <p>Show Time:{{booking.show_time}}</p>
+        <p>Number of Tickets:{{booking.Ticket_count}}</p>
+        <p>Seats:{{booking.seats}}</p>
+        <p>Total Price:{{booking.total_price}}</p>
+        <p>Payment Status:{{booking.status}}</p>
+        {% for seat in booking.seats %}
+        <span>{{seat.seat_number}}</span>
+        {% empty %}
+        <p>No seats booked</p>
+        {% endfor %}
+        <h3>Thank you for booking with us!</h3>
+        <a hreef="{% url 'home' %}">Back to Home</a>
+    </body>
+</html>

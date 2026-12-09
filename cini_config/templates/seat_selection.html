@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Seat Selection - CiniBook{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="text-center text-danger fw-bold mb-4">
+        Select Your Seats 🎬
+    </h2>
+
+    <div class="card shadow-lg p-4">
+
+        <h5 class="text-center text-warning mb-3">
+            {{ booking.movie.movie_name }}
+        </h5>
+
+        <p class="text-center">
+            Date: {{ booking.show_date }} <br>
+            Show Time: {{ booking.show_time }}
+        </p>
+
+        <p class="text-center text-info">
+            Select {{ booking.ticket_count }} Seat(s)
+        </p>
+
+        {% for message in messages %}
+            <div class="alert alert-warning">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <div class="text-center mb-4">
+            <div class="bg-secondary text-dark fw-bold p-2 rounded">
+                SCREEN
+            </div>
+        </div>
+
+        <div class="text-center mb-4">
+            <span class="text-success">🟩 Available</span>
+            &nbsp;&nbsp;
+            <span class="text-danger">🟥 Booked</span>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row justify-content-center">
+
+                {% for seat in seats %}
+
+                    <div class="col-3 col-md-2 text-center mb-3">
+
+                        {% if seat in booked_seats %}
+
+                            <button type="button"
+                                    class="btn btn-danger w-100"
+                                    disabled>
+                                {{ seat }}
+                            </button>
+
+                        {% else %}
+
+                            <input type="checkbox"
+                                   class="btn-check"
+                                   name="selected_seats"
+                                   value="{{ seat }}"
+                                   id="{{ seat }}">
+
+                            <label class="btn btn-outline-success w-100"
+                                   for="{{ seat }}">
+                                {{ seat }}
+                            </label>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-danger w-100 mt-4">
+                Continue to Payment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
