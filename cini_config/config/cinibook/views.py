@@ -14,7 +14,7 @@ from django.core.mail import send_mail
 
 def home(request):
     movies = Movie.objects.all()
-    return render(request, 'cinibook/home.html', {'movies': movies})
+    return render(request, 'home.html', {'movies': movies})
 
 
 
