@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from config.cinibook import views
 urlpatterns = [
-    path(",views.home,name='home'),
+    path('', views.home, name='home'),
     path('home/', views.home, name='home'),
     path('admin_register/',views.admin_registeration,name='admin_register'),
     path('admin_login/',views.admin_login, name='admin_login'),
