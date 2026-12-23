@@ -183,7 +183,7 @@ def book_movie(request, movie_id):
         show_date = request.POST.get('show_date')
         show_time = request.POST.get('show_time')
         show_time =show_time.replace(".","").strip().upper()
-        show_time = datetime.strptime(show_time, "%I:%M %p").time()
+        show_time = datetime.strptime(show_time, "%I %p").time()
         ticket_count = int(request.POST.get('ticket_count'))
 
         total_price = movie.Ticket_price * ticket_count
