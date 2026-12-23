@@ -14,7 +14,7 @@ from django.core.mail import send_mail
 
 def home(request):
     movies = Movie.objects.all()
-    for movie in movies
+    for movie in movies:
     print(movie.movie_name,movie.image.name)
     return render(request,'home.html',{'movies':movies})
 
